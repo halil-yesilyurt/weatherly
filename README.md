@@ -63,3 +63,5 @@ Weatherly is a personal portfolio demo, not an official weather-alert service. F
 - Map data: [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 Review each provider's terms before adapting the project for commercial use.
+
+- Project creator: [Halil Yesilyurt](https://halilyesilyurt.com/about); see the [Weatherly portfolio case study](https://halilyesilyurt.com/projects/weatherly).
