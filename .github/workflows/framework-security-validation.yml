@@ -1,0 +1,32 @@
+name: Framework security validation
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      - name: Generate security lockfile
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-exact next@15.5.29
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev --save-exact eslint-config-next@15.5.29
+          sed 's/^/MIGRATION_MANIFEST|/' package.json
+          sed 's/^/MIGRATION_LOCK|/' package-lock.json
+      - id: install
+        run: npm ci
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run lint --if-present
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm audit --audit-level=low
