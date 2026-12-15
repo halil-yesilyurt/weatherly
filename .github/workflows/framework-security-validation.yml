@@ -16,11 +16,6 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
-      - name: Generate security lockfile
-        run: |
-          npm audit fix --package-lock-only --ignore-scripts --no-fund || echo 'Compatible audit fix left findings; final audit remains mandatory.'
-          sed 's/^/MIGRATION_MANIFEST|/' package.json
-          sed 's/^/MIGRATION_LOCK|/' package-lock.json
       - id: install
         run: npm ci
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
